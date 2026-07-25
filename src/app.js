@@ -84,14 +84,14 @@
     
 // })
 
-// import path from "node:path"
+import path from "node:path"
 
 // fs.ReadStream("./src/text.txt").on("open",()=>{
 //     console.log("File Open");
     
 // });
 
-// console.log("done");
+console.log("done");
 
 // import path from "path";
 
@@ -127,13 +127,81 @@
 // console.log(_dirname);
 
 
-const path=require("path")
+// const path=require("path")
 
-console.log(__filename);
+// console.log(__filename);
 
-console.log(__dirname);
-
-
+// console.log(__dirname);
 
 
+// import Eventemmiter from "events"
 
+
+import {EventEmitter} from "node:events";
+import { error } from "node:console";
+
+const emmiter= new EventEmitter();
+
+
+emmiter.once("open",()=>{
+    console.log("file open 3");  
+})
+
+// emmiter.on("open",()=>{
+//     console.log("file open 2");  
+// })
+
+function greet(){
+
+    console.log("Hello");
+
+}
+
+// emmiter.on("open",greet)
+// emmiter.on("open",greet)
+
+// emmiter.off("open",greet)
+
+// emmiter.emit("open","sourabh",23);
+// emmiter.emit("open","sourabh",23);
+// emmiter.emit("open");
+
+// console.log(emmiter.listenerCount("open"));
+
+// fs.ReadStream("src/text.txt").on("open",()=>{
+//     console.log("File Open");  
+// })
+
+// fs.ReadStream("src/text.txt").on("close",()=>{
+//     console.log("File Close")
+// })
+
+// emmiter.emit("error",new Error("custom error"));
+
+import os from "os"
+import http from "node:http";
+
+const ip="127.0.0.1";
+const port=3000;
+
+const server=http.createServer((req,res)=>{
+    // console.log(req.url());
+    // res.setHeader("content-type","text/html")
+    res.writeHead(404,"page not also found",{"content-type":"text/html"})
+    res.write("<h1>Hello NodeJS</h1>");
+    // res.write(os.cpus().length)
+    // res.write(`${new Date().toLocaleString()}`)
+    res.write(`${os.cpus().length}`)
+    // res.write("Thread:",os.cpus().length())
+    // res.write(os.cpus().length)    
+    res.end();
+});
+
+server.listen(port,ip,()=>{
+    console.log(`server runs on http://${ip}:${port}/`);
+    
+})
+
+console.log(server);
+
+import dotenv from 'dotenv/config';
