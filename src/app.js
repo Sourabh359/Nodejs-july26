@@ -84,14 +84,14 @@
     
 // })
 
-import path from "node:path"
+// import path from "node:path"
 
 // fs.ReadStream("./src/text.txt").on("open",()=>{
 //     console.log("File Open");
     
 // });
 
-console.log("done");
+// console.log("done");
 
 // import path from "path";
 
@@ -137,25 +137,25 @@ console.log("done");
 // import Eventemmiter from "events"
 
 
-import {EventEmitter} from "node:events";
-import { error } from "node:console";
+// import {EventEmitter} from "node:events";
+// import { error } from "node:console";
 
-const emmiter= new EventEmitter();
+// const emmiter= new EventEmitter();
 
 
-emmiter.once("open",()=>{
-    console.log("file open 3");  
-})
+// emmiter.once("open",()=>{
+//     console.log("file open 3");  
+// })
 
 // emmiter.on("open",()=>{
 //     console.log("file open 2");  
 // })
 
-function greet(){
+// function greet(){
 
-    console.log("Hello");
+//     console.log("Hello");
 
-}
+// }
 
 // emmiter.on("open",greet)
 // emmiter.on("open",greet)
@@ -178,42 +178,60 @@ function greet(){
 
 // emmiter.emit("error",new Error("custom error"));
 
-import os from "os"
-import http from "node:http";
+// import os from "os"
+// import http from "node:http";
 
-const ip="127.0.0.1";
-const port=3000;
 
-const server=http.createServer((req,res)=>{
-    // console.log(req.url());
-    // res.setHeader("content-type","text/html")
-    res.writeHead(404,"page not also found",{"content-type":"text/html"})
-    res.write("<h1>Hello NodeJS</h1>");
-    // res.write(os.cpus().length)
-    // res.write(`${new Date().toLocaleString()}`)
-    res.write(`${os.cpus().length}`)
-    // res.write("Thread:",os.cpus().length())
-    // res.write(os.cpus().length)    
-    res.end();
-});
+// const server=http.createServer((req,res)=>{
+//     // console.log(req.url());
+//     // res.setHeader("content-type","text/html")
+//     res.writeHead(404,"page not also found",{"content-type":"text/html"})
+//     res.write("<h1>Hello NodeJS</h1>");
+//     // res.write(os.cpus().length)
+//     // res.write(`${new Date().toLocaleString()}`)
+//     res.write(`${os.cpus().length}`)
+//     // res.write("Thread:",os.cpus().length())
+//     // res.write(os.cpus().length)    
+//     res.end();
+// });
 
-server.listen(port,ip,()=>{
-    console.log(`server runs on http://${ip}:${port}/`);
+// server.listen(port,ip,()=>{
+//     console.log(`server runs on http://${ip}:${port}/`);
     
-})
+// })
 
-console.log(server);
+// console.log(server);
 
-// import dotenv from 'dotenv/config';
+
+console.log("start");
+
+
 
 import express from "express";
+import dotenv from "dotenv/config"
 
 const app=express();
 
+const port=process.env.PORT || 8080
+
 app.get("/",(req,res)=>{
-    res.send("Hello Express JS This is Home Page");
+    res.send("Hello Express JS. This is Home Page");
 })
 
-app.listen((port,ip)=>{
-    res.send(`server runs on https://${ip}:${port}/`)
+app.use(express.static("public"));
+
+// app.use((req,res,next)=>{
+//     console.log("request handle");
+//     next();
+// })
+
+// app.get("/about",(req,res)=>{
+//     res.send("This is About Page")
+// })
+
+app.listen(port,()=>{
+    console.log(`server runs on http://127.0.0.1:${port}`);
+    
 })
+
+console.log("end");
