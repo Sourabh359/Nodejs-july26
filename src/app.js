@@ -204,4 +204,16 @@ server.listen(port,ip,()=>{
 
 console.log(server);
 
-import dotenv from 'dotenv/config';
+// import dotenv from 'dotenv/config';
+
+import express from "express";
+
+const app=express();
+
+app.get("/",(req,res)=>{
+    res.send("Hello Express JS This is Home Page");
+})
+
+app.listen((port,ip)=>{
+    res.send(`server runs on https://${ip}:${port}/`)
+})
