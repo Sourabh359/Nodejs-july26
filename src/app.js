@@ -214,24 +214,37 @@ const app=express();
 
 const port=process.env.PORT || 8080
 
-app.get("/",(req,res)=>{
-    res.send("Hello Express JS. This is Home Page");
+
+app.use((req,res,next)=>{
+    console.log("Middleware Run");
+    next();
 })
 
-app.use(express.static("public"));
+app.use(express.static("src/public"))
 
-// app.use((req,res,next)=>{
-//     console.log("request handle");
-//     next();
-// })
+app.get("/",(req,res)=>{
+    res.end("<h1>This is Express Home Page</h1>");
+})
 
-// app.get("/about",(req,res)=>{
-//     res.send("This is About Page")
-// })
+app.post("/search",(req,res)=>{
+    console.log("Post Data");
+    res.json({parameters:req.query})
+})
+app.get("/search",(req,res)=>{
+    console.log("Post Data");
+    res.json({parameters:req.query})
+})
+
+app.get("/get",(req,res)=>{
+    res.send(req.url)
+})
+
+app.get("/products/:id/:name",(req,res)=>{
+    res.send(req.params)
+})
 
 app.listen(port,()=>{
-    console.log(`server runs on http://127.0.0.1:${port}`);
+    console.log(`http://127.0.0.1:${port}`);
     
 })
-
 console.log("end");
