@@ -209,19 +209,81 @@ console.log("start");
 
 import express from "express";
 import dotenv from "dotenv/config"
+import router from "./routes/admin.js";
+import router1 from "./routes/user.js";
+import bodyParser from "body-parser";
+import cookieParser from "cookie-parser";
+import session from "express-session";
+
+
+// import FormData from "./formData.js";
 
 const app=express();
+const admin=router
+const user=router1
 
 const port=process.env.PORT || 8080
 
 
-app.use((req,res,next)=>{
-    console.log("Middleware Run");
-    next();
+// app.use((req,res,next)=>{
+//     console.log("Middleware Run");
+//     next();
+// })
+app.use("/admin",admin)
+app.use("/user",user)
+// app.use("/login",login)
+app.use(express.static("src/public"))
+app.use(express.json())
+app.use(bodyParser.urlencoded({extended: true}))
+app.use(cookieParser("mySecretKey"));
+app.use(session({secret:"my-secret-key",resave:false,saveUninitialized:false}))
+
+// app.post(formData,(req,res)=>{
+//     console.log(req.body);
+//     res.json(req.body)
+// })
+
+// app.get("/login",(req,res)=>{
+//     res.cookie("username","Sourabh",{signed:true})
+//     res.send("cookie created")
+    
+// })
+
+// app.get("/login",(req,res)=>{
+//     res.clearCookie("username");
+//     res.send("Clear Cookie")
+// })
+
+app.get("/login",(req,res)=>{
+    req.session.user={
+        ID:101,
+        Name:"Sourabh"
+    }
+    res.send("user login successfully")
 })
 
-app.use(express.static("src/public"))
+app.get("/profile",(req,res)=>{
+    console.log(req.sessionID);
+    res.json(req.session.user);
+})
 
+// app.get("/",(req,res)=>{
+//     res.send("SessionID:",req.sessionID);
+    
+// })
+app.get("/logout",(req,res)=>{
+    req.session.destroy((err)=>{
+        if(err){return res.status(500).send("logout failed");
+        }
+        res.send("logout successfull")
+    })
+})
+
+
+app.get("/get",(req,res)=>{
+    console.log(req.signedCookies.username);
+    res.send("Home Page")
+})
 app.get("/",(req,res)=>{
     res.end("<h1>This is Express Home Page</h1>");
 })
@@ -248,3 +310,5 @@ app.listen(port,()=>{
     
 })
 console.log("end");
+
+// app.use("/admin",router)
