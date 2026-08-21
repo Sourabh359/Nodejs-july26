@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express JS</title>
+    <link rel="stylesheet" href="">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <%- include("header") %>
+    <%- include("navbar")   %>
+
+    <ol>
+        <% users.forEach(user => { %>
+            <li>
+                <h1>Hello <%= user.name %> </h1>
+            </li>
+                <p>Age:<%= user.age %></p> 
+            <% })  %>
+        </ol>
+
+    <% if (team.age >= 18){ %>
+        <p>You are adult</p>
+    <% } else{ %>
+        <p>You are minor</p>
+    <% }  %>
+
+
+    <!-- <img src="img/icon.png" alt="tech altum" class="img-thumbnail">  -->
+    <h2>Fetch Data</h2>
+    <input type="search">  <span></span>
+
+
+<form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="text" name="name">
+    <br>
+    <label>upload picture:</label>
+    <input type="file" name="file">
+    <button type="submit">send</button>
+</form>
+
+    <h1>Chat Application</h1>
+    <ul id="messages"></ul>
+    <form id="form" action="">
+        <input aria-label="message" id="input" autocomplete="off" >
+        <button>Send</button>
+    </form>
+
+
+    <!-- <script src="socket.io.min.js"></script>
+
+    <script>
+        const socket=io()
+
+        const form = document.getElementById('form');
+const input = document.getElementById('input');
+const messages = document.getElementById('messages');
+
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (input.value) {
+      socket.emit('chat message', input.value);
+      input.value = '';
+    }
+});
+
+socket.on('chat message', function(msg) {
+    let item = document.createElement('li');
+    item.textContent = msg;
+    messages.appendChild(item);
+    window.scrollTo(0, document.body.scrollHeight);
+  }); -->
+        <!-- // let input=document.querySelector("input");
+        // // let span=document.querySelector("span");
+
+        // input.addEventListener("input",function(){
+        //     fetch("/search",{
+        //         method:"POST",
+        //         body:JSON.stringify({name:this.value})
+        //     })
+        //         .then(i=>i.json())
+        //         .then(i=>{
+        //             console.log(i);
+                    
+        //             document.querySelector("span").innerHTML=i;
+        //     })
+        //     .catch(err=>{
+        //         console.log(err);         
+        //     })
+        // }) -->
+    </script>
+</body>
+</html>

@@ -214,6 +214,14 @@ import router1 from "./routes/user.js";
 import bodyParser from "body-parser";
 import cookieParser from "cookie-parser";
 import session from "express-session";
+import http from "node:http";
+import multer from "multer";
+import nodemailer from "nodemailer";
+import { Server, Socket } from "socket.io";
+import path from "node:path";
+import ejs from "ejs";
+import { title } from "node:process";
+import { version } from "node:os";
 
 
 // import FormData from "./formData.js";
@@ -224,11 +232,23 @@ const user=router1
 
 const port=process.env.PORT || 8080
 
+const users = [
+    { name: "Sourabh", age: 22 },
+    { name: "Rahul", age: 24 },
+    { name: "Aman", age: 21 },
+    { name: "Amit", age: 26 }
+];
+
 
 // app.use((req,res,next)=>{
 //     console.log("Middleware Run");
 //     next();
 // })
+
+app.set("view engine","ejs");
+app.set("views",path.resolve("src/public"));
+
+
 app.use("/admin",admin)
 app.use("/user",user)
 // app.use("/login",login)
@@ -237,6 +257,8 @@ app.use(express.json())
 app.use(bodyParser.urlencoded({extended: true}))
 app.use(cookieParser("mySecretKey"));
 app.use(session({secret:"my-secret-key",resave:false,saveUninitialized:false}))
+
+
 
 // app.post(formData,(req,res)=>{
 //     console.log(req.body);
@@ -253,6 +275,76 @@ app.use(session({secret:"my-secret-key",resave:false,saveUninitialized:false}))
 //     res.clearCookie("username");
 //     res.send("Clear Cookie")
 // })
+
+const server=http.createServer(app);
+const io=new Server(server);
+
+app.get("/",(req,res)=>{
+    // res.sendFile('src/public/indexedDB.html')
+
+    res.status(200).render("index",{title:"Hello EJS", users  , name:"Rahul" , version:"6.0.1" , date:new Date().toLocaleString() , team:{name:"Sourabh" , age:16}});
+
+})
+
+app.get("/about",(req,res)=>{
+    res.status(200);
+    res.render("about",{users})
+})
+
+io.on("connection",(socket)=>{
+console.log("a user connected");
+socket.on("disconnect",()=>{
+    console.log("user disconnected");  
+})
+})
+
+io.on('connection', (socket) => {
+    socket.on('chat message', (msg) => {
+        io.emit('chat message', msg);
+    });
+});
+
+const transporter=nodemailer.createTransport({
+    service:"gmail",
+    auth:{
+        user:"amit50@gmail.com",
+        pass:"12345r@fgSf"
+    }
+})
+
+transporter.sendMail({
+    sender:"amit50@gmail.com",
+    to:"maliksourabh503@gmail.com",
+    subject:"hello",
+    text:"this is a msg from sourabh"
+})
+.then(()=>{
+    console.log("email send successfully");
+})
+.catch((err)=>{
+    console.log(err);
+    
+})
+
+
+const storage=multer.diskStorage({
+    destination:function(req,file,cb){
+        cb(null,"src/public/upload")
+    },
+    filename:function(req,file,cb){
+        cb(null,file.originalname)
+    }
+})
+
+const upload=multer({storage:storage})
+
+app.post("/upload",upload.array("file",4),(req,res)=>{
+    console.log(req.files);
+    console.log(req.body);
+    
+    res.status(200).send("uploaded file")
+})
+
 
 app.get("/login",(req,res)=>{
     req.session.user={
@@ -304,6 +396,7 @@ app.get("/get",(req,res)=>{
 app.get("/products/:id/:name",(req,res)=>{
     res.send(req.params)
 })
+
 
 app.listen(port,()=>{
     console.log(`http://127.0.0.1:${port}`);
